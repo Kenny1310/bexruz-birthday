@@ -1750,7 +1750,76 @@ body {
   100% { transform: scale(1); opacity: 1; }
 }
 
-/* Responsive Styles */
+/* ==========================================================================
+   SOCIAL SHARE STRIP
+   ========================================================================== */
+.social-share-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.share-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.btn-share-tg {
+  background: linear-gradient(135deg, #229ED9 0%, #0088CC 100%);
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-share-tg:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(0, 136, 204, 0.6);
+}
+
+.btn-share-wa {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-share-wa:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+}
+
+/* Touch Canvas optimization */
+#scratchCanvas {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* ==========================================================================
+   COMPREHENSIVE MOBILE OPTIMIZATIONS (TABLETS & PHONES)
+   ========================================================================== */
 @media (max-width: 992px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1765,23 +1834,154 @@ body {
   .hero-cta-group {
     justify-content: center;
   }
+  .social-share-strip {
+    justify-content: center;
+  }
   .nav-links {
     display: none;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .site-nav {
+    top: 8px;
+    padding: 0 8px;
+    margin-bottom: 15px;
+  }
+
+  .nav-inner {
+    padding: 6px 14px;
+  }
+
+  .logo-badge {
+    font-size: 1.05rem;
+  }
+
+  .hero-section {
+    padding: 15px 0 40px;
+  }
+
+  .hero-title-main {
+    font-size: 2.5rem;
+  }
+
+  .hero-description-box {
+    padding: 16px 18px;
+  }
+
+  .hero-description-box h3 {
+    font-size: 1.25rem;
+  }
+
+  .hero-description-box p {
+    font-size: 0.95rem;
+  }
+
+  .hero-3d-card-wrapper {
+    max-width: 300px;
+  }
+
+  .counter-grid-cosmic {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .cosmic-card {
+    padding: 14px 8px;
+    border-radius: 16px;
+  }
+
+  .cosmic-number {
+    font-size: 1.8rem;
+  }
+
+  .cosmic-label {
+    font-size: 0.72rem;
+  }
+
+  .cards-grid-epic {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .epic-photo-card {
+    padding: 8px 8px 12px;
+    border-radius: 16px;
+  }
+
+  .epic-card-title {
+    font-size: 1.2rem;
+  }
+
+  .cake-studio-card {
+    padding: 30px 15px;
+    border-radius: 26px;
+  }
+
+  .cake-upright-scene {
+    transform: scale(0.92);
+  }
+
+  .scratch-center-stage {
+    padding: 24px 15px;
+    border-radius: 22px;
+  }
+
+  .scratch-card-box {
+    width: 280px;
+    height: 170px;
+  }
+
+  .game-canvas-arena {
+    height: 380px;
+    border-radius: 22px;
+  }
+
+  .wishes-epic-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
   .floating-cyber-player {
-    bottom: 10px;
-    right: 10px;
-    left: 10px;
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
     max-width: none;
+    padding: 10px 14px;
   }
-  .next-birthday-glass-bar {
+}
+
+@media (max-width: 480px) {
+  .hero-title-main {
+    font-size: 2.1rem;
+  }
+
+  .hero-cta-group {
     flex-direction: column;
-    text-align: center;
+    width: 100%;
   }
-  .countdown-boxes-wrap {
+
+  .btn-primary-neon, .btn-glass-gold {
+    width: 100%;
     justify-content: center;
+  }
+
+  .social-share-strip {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .btn-share-tg, .btn-share-wa {
+    justify-content: center;
+  }
+
+  .counter-grid-cosmic {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cake-upright-scene {
+    transform: scale(0.82);
+    margin: 10px auto 20px;
   }
 }

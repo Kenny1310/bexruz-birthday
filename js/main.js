@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initWishesBoard();
   initBalloonGame();
   initInteractiveSounds();
+  initSocialShare();
 });
 
 /* ==========================================================================
@@ -1003,4 +1004,25 @@ function initInteractiveSounds() {
     document.removeEventListener('click', firstClickListener);
   };
   document.addEventListener('click', firstClickListener, { once: true });
+}
+
+/* ==========================================================================
+   15. DYNAMIC SOCIAL SHARING LINKS (TELEGRAM & WHATSAPP)
+   ========================================================================== */
+function initSocialShare() {
+  const currentUrl = window.location.href;
+  const shareText = "🎉 Bugun Bexruzbek 12 yoshga to'ldi! Saytga kiring, 3D tort shamini o'chiring va unutilmas xotiralarni birga nishonlang! 🎂✨";
+  
+  const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareText)}`;
+  const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + "\n" + currentUrl)}`;
+
+  const tgBtn = document.getElementById('shareTelegramBtn');
+  const waBtn = document.getElementById('shareWhatsappBtn');
+  const tgFoot = document.getElementById('shareTelegramFooterBtn');
+  const waFoot = document.getElementById('shareWhatsappFooterBtn');
+
+  if (tgBtn) tgBtn.href = tgUrl;
+  if (waBtn) waBtn.href = waUrl;
+  if (tgFoot) tgFoot.href = tgUrl;
+  if (waFoot) waFoot.href = waUrl;
 }
