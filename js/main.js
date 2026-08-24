@@ -458,10 +458,12 @@ function init3DParallax() {
 function initAudioPlayer() {
   const audio = document.getElementById('bdayAudio');
   const navBtn = document.getElementById('navMusicBtn');
+  const floatingPlayer = document.getElementById('floatingCyberPlayer');
   const floatingBtn = document.getElementById('floatingPlayBtn');
   const vinyl = document.getElementById('floatingVinyl');
   const progressBar = document.getElementById('playerProgress');
   const timeDisplay = document.getElementById('playerTime');
+  const statusBadge = document.getElementById('playerStatusBadge');
 
   if (!audio) return;
 
@@ -472,10 +474,21 @@ function initAudioPlayer() {
     if (navBtn) {
       navBtn.classList.toggle('playing', playing);
       const textSpan = navBtn.querySelector('.btn-text');
-      if (textSpan) textSpan.textContent = playing ? "Musiqa to'xtatish" : "Musiqani yoqish";
+      if (textSpan) textSpan.textContent = playing ? "Musiqa to'xtatish ⏸️" : "Musiqani yoqish 🎵";
+    }
+    if (floatingPlayer) {
+      floatingPlayer.classList.toggle('is-playing', playing);
     }
     if (floatingBtn) {
-      floatingBtn.textContent = playing ? "⏸️" : "▶️";
+      const playIcon = floatingBtn.querySelector('.play-icon');
+      const pauseIcon = floatingBtn.querySelector('.pause-icon');
+      if (playIcon && pauseIcon) {
+        playIcon.style.display = playing ? 'none' : 'inline-flex';
+        pauseIcon.style.display = playing ? 'inline-flex' : 'none';
+      }
+    }
+    if (statusBadge) {
+      statusBadge.textContent = playing ? "Yangramoqda 🎵" : "To'xtatilgan ⏸️";
     }
     if (vinyl) {
       vinyl.classList.toggle('spinning', playing);
@@ -513,6 +526,9 @@ function initAudioPlayer() {
       timeDisplay.textContent = `${curM}:${curS} / ${durM}:${durS}`;
     }
   });
+
+  audio.addEventListener('play', () => updatePlayState(true));
+  audio.addEventListener('pause', () => updatePlayState(false));
 }
 
 /* ==========================================================================
@@ -724,13 +740,14 @@ function initScratchCard() {
 }
 
 /* ==========================================================================
-   11. MEMORIES GALLERY & LIGHTBOX
+   11. MEMORIES GALLERY & LUXURY FULLSCREEN LIGHTBOX
    ========================================================================== */
 function initPolaroidGallery() {
   const cards = document.querySelectorAll('.epic-photo-card');
   const modal = document.getElementById('lightboxModal');
   const modalImg = document.getElementById('lightboxImg');
   const modalCap = document.getElementById('lightboxCap');
+  const counterBadge = document.getElementById('lightboxCounter');
   const closeBtn = document.getElementById('lightboxClose');
   const prevBtn = document.getElementById('lightboxPrev');
   const nextBtn = document.getElementById('lightboxNext');
@@ -750,12 +767,20 @@ function initPolaroidGallery() {
 
     if (modalImg && img) modalImg.src = img.src;
     if (modalCap && cap) modalCap.textContent = cap.textContent;
-    if (modal) modal.classList.add('active');
+    if (counterBadge) counterBadge.textContent = `${currentIndex + 1} / ${cardList.length}`;
+
+    if (modal) {
+      modal.classList.add('active');
+      document.body.classList.add('lightbox-open');
+    }
     ASMRSound.playZenClick();
   }
 
   function closeLightbox() {
-    if (modal) modal.classList.remove('active');
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.classList.remove('lightbox-open');
+    }
     ASMRSound.playZenClick();
   }
 
@@ -763,14 +788,52 @@ function initPolaroidGallery() {
     card.addEventListener('click', () => openLightbox(idx));
   });
 
-  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-  if (prevBtn) prevBtn.addEventListener('click', () => openLightbox(currentIndex - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => openLightbox(currentIndex + 1));
+  if (closeBtn) closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+  if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(currentIndex - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(currentIndex + 1); });
 
   if (modal) {
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeLightbox();
+      if (e.target === modal || e.target.classList.contains('lightbox-stage')) {
+        closeLightbox();
+      }
     });
+  }
+
+  // Touch Swipe gestures on Mobile
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchEndX = 0;
+  let touchEndY = 0;
+
+  if (modal) {
+    modal.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    modal.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      touchEndY = e.changedTouches[0].screenY;
+      handleSwipe();
+    }, { passive: true });
+  }
+
+  function handleSwipe() {
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+
+    if (Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX > 40) {
+        openLightbox(currentIndex - 1); // Swipe Right -> Prev
+      } else if (diffX < -40) {
+        openLightbox(currentIndex + 1); // Swipe Left -> Next
+      }
+    } else {
+      if (diffY > 80) {
+        closeLightbox(); // Swipe Down -> Close
+      }
+    }
   }
 
   document.addEventListener('keydown', (e) => {
