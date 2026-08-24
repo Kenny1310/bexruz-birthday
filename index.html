@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bexruzbek 12 Yoshda! 🎉 The Grand 3D Birthday Odyssey</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. INTERACTIVE 3D GIFT UNBOXING INTRO SCREEN
+       ========================================== -->
+  <div id="giftIntroOverlay" class="gift-intro-overlay">
+    <div id="giftBox3D" class="gift-box-3d" title="Sovg'ani oching!">
+      <div class="gift-bow">
+        <div class="bow-loop-left"></div>
+        <div class="bow-loop-right"></div>
+        <div class="bow-center"></div>
+      </div>
+      <div class="gift-box-body">
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+      </div>
+    </div>
+
+    <h1 class="intro-title">BEXRUZBEK 12 YOSHDA!</h1>
+    <p class="intro-subtitle">✨ Maxsus bayramona sovg'ani ochish uchun bosing! ✨</p>
+    
+    <button id="openGiftBtn" class="btn-open-gift">
+      <span>🎁</span> BAYRAMNI BOSHLASH!
+    </button>
+  </div>
+
+  <!-- Ambient Light Orbs -->
+  <div class="neon-orb orb-1"></div>
+  <div class="neon-orb orb-2"></div>
+  <div class="neon-orb orb-3"></div>
+
+  <!-- Particle Starfield, Confetti & Fireworks Canvases -->
+  <canvas id="starsCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Background Music Audio (Jahongir Otajonov - Happy Birthday) -->
+  <audio id="bdayAudio" preload="auto" loop>
+    <source src="audio/happy_birthday.mp3" type="audio/mpeg">
+    <source src="audio/happy_birthday.webm" type="audio/webm">
+  </audio>
+
+  <!-- ==========================================
+       2. NAVIGATION BAR (FROSTED GLASS PILL)
+       ========================================== -->
+  <header class="site-nav">
+    <nav class="nav-inner">
+      <a href="#hero" class="logo-badge">
+        <div class="logo-crown-icon">👑</div>
+        <span>Bexruzbek 12</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Bosh sahifa</a></li>
+        <li><a href="#odyssey" class="nav-link">Vaqt Odisseyasi</a></li>
+        <li><a href="#cake" class="nav-link">3D Tort & Shamlar</a></li>
+        <li><a href="#gallery" class="nav-link">Xotiralar Galereyasi</a></li>
+        <li><a href="#scratch" class="nav-link">Omadli Tabrik</a></li>
+        <li><a href="#wishes" class="nav-link">Ezgu Tilaklar</a></li>
+        <li><a href="#game" class="nav-link">Sharlar O'yini</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="navMusicBtn" class="btn-music-toggle" title="Musiqani yoqish / to'xtatish">
+          <span class="sound-waves">
+            <span class="sound-wave"></span>
+            <span class="sound-wave"></span>
+            <span class="sound-wave"></span>
+            <span class="sound-wave"></span>
+          </span>
+          <span class="btn-text">Musiqani yoqish 🎵</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==========================================
+         3. HERO SECTION (3D CELEBRATION STAGE)
+         ========================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-grid">
+        
+        <!-- Left Content -->
+        <div class="hero-left-content">
+          <div class="hero-pill-badge">
+            <span>✨ 2014-YIL 7-SENTYABR • CHEMPION KUNI</span>
+          </div>
+
+          <h1 class="hero-title-main">
+            HAPPY BIRTHDAY
+            <span class="hero-age-gradient">BEXRUZBEK 12!</span>
+          </h1>
+
+          <div class="hero-description-box">
+            <h3>🎉 Sehrli Bayram Dunyosiga Xush Kelibsiz!</h3>
+            <p>Bugun eng jasur, aqlli, quvnoq va mehribon qahramonimiz Bexruzbekning 12 yosh to'yi! Keling, birgalikda eng yorqin orzular va unutilmas xotiralarni nishonlaymiz!</p>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#wishes" class="btn-primary-neon">
+              <span>💌</span> DILDAN TABRIKLASH
+            </a>
+            <button class="btn-glass-gold trigger-fireworks-btn">
+              <span>🎆</span> FEYERVERK OTISH!
+            </button>
+            <a href="#cake" class="btn-glass-gold">
+              <span>🎂</span> 3D TORTNI KO'RISH
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 3D Stage: Hologram Card -->
+        <div class="hero-stage-3d">
+          <div class="hero-3d-card-wrapper">
+            <div id="hero3DCard" class="hero-3d-card">
+              <!-- Floating 3D Crown -->
+              <div class="hero-crown-badge">👑</div>
+
+              <div class="hero-photo-box">
+                <img src="images/hero_portrait.jpg" alt="Bexruzbek" id="heroPhoto">
+              </div>
+
+              <!-- Floating Badges -->
+              <div class="hero-floating-tag tag-1">
+                <span>🌟 12 Yillik Baxtli Yo'l</span>
+              </div>
+              <div class="hero-floating-tag tag-2">
+                <span>🏆 Oila Qahramoni</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. COSMIC AGE & TIME ODYSSEY SECTION
+         ========================================== -->
+    <section id="odyssey" class="odyssey-section">
+      <div class="section-header-wrap">
+        <span class="section-tag-neon">⏱️ HAYOT ODUSSEYASI</span>
+        <h2 class="section-title-grand">Bexruzbekning Yulduzli Vaqti</h2>
+        <p class="section-subtitle-hand">2014-yil 7-sentyabrdan buyon o'tgan har bir oltin soniya!</p>
+      </div>
+
+      <!-- Cosmic Counter Cards -->
+      <div class="counter-grid-cosmic">
+        <div class="cosmic-card">
+          <div class="cosmic-number" id="liveYears">12</div>
+          <div class="cosmic-label">YOSH (YILLAR)</div>
+        </div>
+
+        <div class="cosmic-card">
+          <div class="cosmic-number" id="liveMonths">0</div>
+          <div class="cosmic-label">OYLAR</div>
+        </div>
+
+        <div class="cosmic-card">
+          <div class="cosmic-number" id="liveDays">0</div>
+          <div class="cosmic-label">KUNLAR</div>
+        </div>
+
+        <div class="cosmic-card">
+          <div class="cosmic-number" id="liveHours">00</div>
+          <div class="cosmic-label">SOATLAR</div>
+        </div>
+
+        <div class="cosmic-card">
+          <div class="cosmic-number" id="liveMinutes">00</div>
+          <div class="cosmic-label">DAQIQALAR</div>
+        </div>
+
+        <div class="cosmic-card">
+          <div class="cosmic-number" id="liveSeconds" style="color: var(--neon-coral);">00</div>
+          <div class="cosmic-label">SONIYALAR</div>
+        </div>
+      </div>
+
+      <!-- Next Birthday Countdown Bar -->
+      <div class="next-birthday-glass-bar">
+        <div class="next-bday-left">
+          <h4>🎂 Navbatdagi Tug'ilgan Kungacha:</h4>
+          <p>Yangi yosh, yangi orzular va yangi cho'qqilar sari orqaga hisoblash!</p>
+        </div>
+
+        <div class="countdown-boxes-wrap">
+          <div class="c-box">
+            <div class="c-val" id="nextDays">0</div>
+            <div class="c-lbl">KUN</div>
+          </div>
+          <div class="c-box">
+            <div class="c-val" id="nextHours">00</div>
+            <div class="c-lbl">SOAT</div>
+          </div>
+          <div class="c-box">
+            <div class="c-val" id="nextMinutes">00</div>
+            <div class="c-lbl">DAQ</div>
+          </div>
+          <div class="c-box">
+            <div class="c-val" id="nextSeconds">00</div>
+            <div class="c-lbl">SON</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. 3D REALISTIC UPRIGHT BIRTHDAY CAKE & CANDLES
+         ========================================== -->
+    <section id="cake" class="cake-studio-section">
+      <div class="section-header-wrap">
+        <span class="section-tag-neon">🕯️ 3D BAYRAM TORTI</span>
+        <h2 class="section-title-grand">Shamni O'chiring va Niyat Qiling!</h2>
+        <p class="section-subtitle-hand">Sham ustiga bosing yoki maxsus tugmadan foydalaning!</p>
+      </div>
+
+      <div class="cake-studio-card">
+        
+        <div class="cake-upright-scene">
+          <!-- 1. Candles at the top -->
+          <div class="candles-crown-row">
+            <div class="candle-unit" title="Shamni o'chirish">
+              <div class="c-smoke"></div>
+              <div class="c-flame"></div>
+              <div class="c-wick"></div>
+              <div class="c-pillar c-pillar-1"></div>
+            </div>
+
+            <div class="candle-unit" title="Shamni o'chirish">
+              <div class="c-smoke"></div>
+              <div class="c-flame"></div>
+              <div class="c-wick"></div>
+              <div class="c-pillar c-pillar-2"></div>
+            </div>
+
+            <div class="candle-unit" title="Shamni o'chirish">
+              <div class="c-smoke"></div>
+              <div class="c-flame"></div>
+              <div class="c-wick"></div>
+              <div class="c-pillar c-pillar-3"></div>
+            </div>
+
+            <div class="candle-unit" title="Shamni o'chirish">
+              <div class="c-smoke"></div>
+              <div class="c-flame"></div>
+              <div class="c-wick"></div>
+              <div class="c-pillar c-pillar-4"></div>
+            </div>
+
+            <div class="candle-unit" title="Shamni o'chirish">
+              <div class="c-smoke"></div>
+              <div class="c-flame"></div>
+              <div class="c-wick"></div>
+              <div class="c-pillar c-pillar-5"></div>
+            </div>
+          </div>
+
+          <!-- 2. Tier 3 (Top - Golden Vanilla) -->
+          <div class="tier-top">
+            <div class="frosting-tier-3"></div>
+          </div>
+
+          <!-- 3. Tier 2 (Middle - Velvet Berry) -->
+          <div class="tier-middle">
+            <div class="frosting-tier-2"></div>
+          </div>
+
+          <!-- 4. Tier 1 (Bottom - Mint Emerald) -->
+          <div class="tier-bottom">
+            <div class="frosting-tier-1"></div>
+            <div class="tier-bottom-pearls">
+              <div class="pearl-gold"></div>
+              <div class="pearl-gold"></div>
+              <div class="pearl-gold"></div>
+              <div class="pearl-gold"></div>
+              <div class="pearl-gold"></div>
+            </div>
+          </div>
+
+          <!-- 5. Cake Stand Plate -->
+          <div class="cake-stand-gold"></div>
+        </div>
+
+        <div class="cake-buttons-row">
+          <button id="blowCandlesBtn" class="btn-cake-blow">
+            <span>🕯️💨</span> SHAMNI O'CHIRISH
+          </button>
+          <button id="relightCandlesBtn" class="btn-cake-relight">
+            <span>🔥</span> QAYTA YOQISH
+          </button>
+          <button class="btn-glass-gold trigger-fireworks-btn">
+            <span>🎆</span> GRAND FEYERVERK!
+          </button>
+        </div>
+
+        <div id="cakeWishBanner" class="cake-celebration-banner">
+          ✨ Bexruzbek! Qalbingizdagi barcha ezgu tilaklaringiz ijobat bo'lsin! 12 yoshingiz muborak! 🎂🎉
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. EPIC 17-PHOTO MEMORIES GALLERY
+         ========================================== -->
+    <section id="gallery" class="gallery-epic-section">
+      <div class="section-header-wrap">
+        <span class="section-tag-neon">📸 XOTIRALAR ALBOMI</span>
+        <h2 class="section-title-grand">Bexruzbekning Oltin Lahzalari</h2>
+        <p class="section-subtitle-hand">Har bir suratda unutilmas baxt, quvonch va bolalik shukuhi!</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="gallery-filters-glass">
+        <button class="g-filter-btn active" data-filter="all">Barchasi (17)</button>
+        <button class="g-filter-btn" data-filter="fun">Quvnoq damlar</button>
+        <button class="g-filter-btn" data-filter="portrait">Portretlar</button>
+        <button class="g-filter-btn" data-filter="style">Zamonaviy uslub</button>
+      </div>
+
+      <!-- Photos Grid -->
+      <div class="cards-grid-epic">
+        
+        <div class="epic-photo-card" data-category="portrait fun">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-22-34.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Chempion Bexruzbek 🌟</div>
+            <div class="epic-card-date">2026 • Baxtli lahzalar</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="style portrait">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-22-52.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Zamonaviy va kelishgan 😎</div>
+            <div class="epic-card-date">Quvnoq kayfiyat</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="fun portrait">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-22-56.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Oltin tabassum ✨</div>
+            <div class="epic-card-date">Katta orzular sari</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="fun">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-05.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Doimo oldinda! 🚀</div>
+            <div class="epic-card-date">Bayram shukuhi</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="style">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-08.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Jasur qahramon 🦁</div>
+            <div class="epic-card-date">Unutilmas kun</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="portrait style">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-10.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Yorqin kelajak egasi 💫</div>
+            <div class="epic-card-date">12 yosh qutlug' bo'lsin</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="fun">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-13.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Quvnoq xotiralar 🥳</div>
+            <div class="epic-card-date">Eng yaxshi do'st</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="portrait">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-15.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Samimiy nigohlar ❤️</div>
+            <div class="epic-card-date">Oila sevinchi</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="style">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-18.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">O'ziga ishongan yigit 💪</div>
+            <div class="epic-card-date">G'alabalar sari</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="fun portrait">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-21.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Kulguli damlar 😄</div>
+            <div class="epic-card-date">Doimo shunday quvnoq bo'l</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="fun style">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-23.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Katta marralar sari 🚀</div>
+            <div class="epic-card-date">Oila faxri</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="portrait">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-27.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Eng yaxshi lahzalar 📸</div>
+            <div class="epic-card-date">Xotiralar daftari</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="fun">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-33.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Bolalik sehri 🌈</div>
+            <div class="epic-card-date">Quvonchli on</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="style">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-35.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Qahramonimiz 🦸‍♂️</div>
+            <div class="epic-card-date">Yorqin onlar</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="portrait fun">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-41.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Chiroyli tabassum 🌟</div>
+            <div class="epic-card-date">Eng yoqimli xotira</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="fun">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-45.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Doimo tabassumda! 😊</div>
+            <div class="epic-card-date">Bayraming muborak!</div>
+          </div>
+        </div>
+
+        <div class="epic-photo-card" data-category="style portrait">
+          <div class="epic-img-frame">
+            <img src="images/photo_2026-08-24_21-23-47.jpg" alt="Bexruzbek" loading="lazy">
+          </div>
+          <div class="epic-card-info">
+            <div class="epic-card-title">Super Bexruzbek 👑</div>
+            <div class="epic-card-date">2026 Tug'ilgan kun</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightboxModal" class="lightbox-modal">
+      <div class="lightbox-card">
+        <button id="lightboxClose" class="btn-lbox-close">&times;</button>
+        
+        <div class="lightbox-img-wrapper">
+          <img id="lightboxImg" src="" alt="Kattalashtirilgan surat">
+        </div>
+
+        <div id="lightboxCap" class="lightbox-caption-text"></div>
+
+        <div class="lightbox-controls">
+          <button id="lightboxPrev" class="btn-lbox-nav" title="Oldingi">⬅️</button>
+          <button class="btn-primary-neon trigger-fireworks-btn" style="padding: 10px 22px; font-size: 0.9rem;">🎉 Tabriklash</button>
+          <button id="lightboxNext" class="btn-lbox-nav" title="Keyingi">➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         7. INTERACTIVE GOLDEN SCRATCH CARD
+         ========================================== -->
+    <section id="scratch" class="scratch-section">
+      <div class="section-header-wrap">
+        <span class="section-tag-neon">🎁 OMADLI TABRIK</span>
+        <h2 class="section-title-grand">Sehrli Scratch Karta!</h2>
+        <p class="section-subtitle-hand">Oltin qatlamni sichqoncha bilan qirib, sirli tabrikni oching!</p>
+      </div>
+
+      <div class="scratch-center-stage">
+        <div class="scratch-card-box">
+          <div class="scratch-hidden-content">
+            <h4>🌟 KATTA TILAK:</h4>
+            <p>«Bexruzbek, sen dunyodagi eng zo'r, baxtli va kuchli qahramonsan! Barcha orzularing 100% amalga oshsin! 🚀👑»</p>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">💡 Kartaning 50% qismini qirib ochganingizda, feyerverk otiladi!</p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         8. COSMIC WISHES BOARD
+         ========================================== -->
+    <section id="wishes" class="wishes-epic-section">
+      <div class="section-header-wrap">
+        <span class="section-tag-neon">💌 DILDAN TABRIKLAR</span>
+        <h2 class="section-title-grand">Yurakdan Chiqqan Ezgu Tilaklar</h2>
+        <p class="section-subtitle-hand">Bexruzbekka o'z samimiy tabrigingizni yuboring!</p>
+      </div>
+
+      <div id="wishesGrid" class="wishes-epic-grid"></div>
+
+      <!-- Add Wish Form -->
+      <div class="wish-form-glass-card">
+        <h3>✍️ O'z Tabrigingizni Yozing</h3>
+
+        <form id="wishForm">
+          <div class="f-group">
+            <label class="f-label" for="wishName">Ismingiz yoki kimsiz (Masalan: Bobur amakingiz, Do'stingiz Ali):</label>
+            <input type="text" id="wishName" class="f-input" placeholder="Ismingizni kiriting..." required>
+          </div>
+
+          <div class="f-group">
+            <label class="f-label" for="wishText">Bexruzbekka ezgu tilagingiz:</label>
+            <textarea id="wishText" class="f-textarea" placeholder="Tug'ilgan kuning muborak bo'lsin, Bexruzbek! Senga tilagim..." required></textarea>
+          </div>
+
+          <div class="f-group">
+            <label class="f-label">Karta ramkasi rangini tanlang:</label>
+            <div class="color-options-row">
+              <div class="c-color-btn active" data-color="gold" style="background: var(--gold-primary);"></div>
+              <div class="c-color-btn" data-color="pink" style="background: var(--neon-pink);"></div>
+              <div class="c-color-btn" data-color="cyan" style="background: var(--neon-cyan);"></div>
+              <div class="c-color-btn" data-color="green" style="background: var(--neon-emerald);"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary-neon" style="width: 100%; justify-content: center; padding: 14px 20px;">
+            🚀 TABRIKNI YUBORISH VA PORLATISH
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         9. BALLOON POPPING ARCADE GAME
+         ========================================== -->
+    <section id="game" class="game-epic-section">
+      <div class="section-header-wrap">
+        <span class="section-tag-neon">🎮 QUVNOQ O'YIN</span>
+        <h2 class="section-title-grand">Sharlarni Yorish O'yini!</h2>
+        <p class="section-subtitle-hand">Uchar sharlarni bosib yoring va bayramona ballar to'plang!</p>
+      </div>
+
+      <div id="gameArena" class="game-canvas-arena">
+        <div class="game-top-bar">
+          <div class="game-score-badge">🎈 Ball: <span id="gameScore">0</span></div>
+          <button class="btn-primary-neon trigger-fireworks-btn" style="padding: 8px 18px; font-size: 0.88rem;">🎆 Feyerverk</button>
+        </div>
+
+        <div id="gameStartOverlay" class="game-overlay-screen">
+          <h3>🎈 Sharlarni Yorishga Tayyormisiz?</h3>
+          <p style="color: var(--text-dim);">Uchib kelayotgan sharlarni bosing va rekord o'rnating!</p>
+          <button id="startGameBtn" class="btn-primary-neon" style="padding: 16px 40px; font-size: 1.2rem;">
+            O'YINNI BOSHLASH ▶️
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       10. FLOATING CYBER-VINYL PLAYER
+       ========================================== -->
+  <aside class="floating-cyber-player">
+    <div id="floatingVinyl" class="cyber-vinyl">
+      <div class="vinyl-core"></div>
+    </div>
+
+    <div class="player-info-block">
+      <div class="p-track-title">Happy Birthday 🎂</div>
+      <div class="p-artist-name">Jahongir Otajonov</div>
+      <div style="font-size: 0.72rem; color: #aaa;" id="playerTime">0:00 / 3:08</div>
+      <div class="p-time-bar">
+        <div id="playerProgress" class="p-progress"></div>
+      </div>
+    </div>
+
+    <button id="floatingPlayBtn" class="btn-player-action" title="Ijro / To'xtatish">▶️</button>
+  </aside>
+
+  <!-- ==========================================
+       11. FOOTER
+       ========================================== -->
+  <footer class="site-footer-grand">
+    <div class="container footer-content">
+      <div class="footer-grand-title">🎉 BEXRUZBEK, 12 YOSHING MUBORAK! 🎂</div>
+      <p class="footer-quote-hand">"Har bir kuning yangi g'alabalar, cheksiz baxt va eng ezgu quvonchlarga to'la bo'lsin!"</p>
+      
+      <div class="hero-cta-group">
+        <button class="btn-primary-neon trigger-fireworks-btn">KATTA BAYRAMONA FEYERVERK 🎆</button>
+      </div>
+
+      <p style="color: rgba(255,255,255,0.4); font-size: 0.88rem; margin-top: 15px;">
+        2014 - 2026 • Bexruzbekning shaxsiy tug'ilgan kun veb-sayti ❤️
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
